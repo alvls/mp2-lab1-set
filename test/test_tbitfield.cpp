@@ -309,3 +309,22 @@ TEST(TBitField, bitfields_with_different_bits_are_not_equal)
 
   EXPECT_NE(bf1, bf2);
 }
+
+TEST(TBitFieldTest, DoubleClear) {
+    TBitField bf(10);
+    bf.SetBit(5);
+    bf.ClrBit(5);
+    bf.ClrBit(5);
+    EXPECT_EQ(0, bf.GetBit(5));
+}
+
+TEST(TBitFieldTest, ChainOperations) {
+    TBitField bf1(10), bf2(10), bf3(10);
+    bf1.SetBit(1);
+    bf2.SetBit(2);
+    bf3.SetBit(3);
+    TBitField res = bf1 | bf2 | bf3;
+    EXPECT_EQ(1, res.GetBit(1));
+    EXPECT_EQ(1, res.GetBit(2));
+    EXPECT_EQ(1, res.GetBit(3));
+}
