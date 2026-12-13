@@ -295,3 +295,31 @@ TEST(TSet, check_negation_operator)
 
   EXPECT_EQ(expSet, set1);
 }
+
+TEST(TSetTest, ChainUnion) {
+    // Проверяем, что цепочка объединений set1 + set2 + set3 работает
+    TSet s1(10), s2(10), s3(10);
+    s1.InsElem(1);
+    s2.InsElem(2);
+    s3.InsElem(3);
+    
+    TSet res = s1 + s2 + s3;
+    
+    EXPECT_EQ(1, res.IsMember(1));
+    EXPECT_EQ(1, res.IsMember(2));
+    EXPECT_EQ(1, res.IsMember(3));
+    // Проверяем, что лишнего не добавилось
+    EXPECT_EQ(0, res.IsMember(4));
+}
+
+TEST(TSetTest, AddAndRemoveSameElement) {
+    // Проверяем, что если добавить элемент и сразу удалить, множество останется пустым
+    TSet s(10);
+    s.InsElem(5);
+    s.DelElem(5);
+    EXPECT_EQ(0, s.IsMember(5));
+    
+    // И проверяем, что повторное удаление не ломает множество
+    s.DelElem(5);
+    EXPECT_EQ(0, s.IsMember(5));
+}
